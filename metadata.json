@@ -1,0 +1,6 @@
+{
+  "name": "LifePilot",
+  "description": "Personal productivity platform for daily tasks, scheduled reminders, interactive calendar, daily planner, habits, and analytics with Uzbek, Russian, and English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

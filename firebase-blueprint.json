@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, theme, language, and notification settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["uz", "ru", "en"] },
+        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "soundChoice": { "type": "string", "enum": ["chime", "bell", "pulse", "soft", "none"] },
+        "defaultReminderLead": { "type": "number" },
+        "timeZone": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "language", "theme", "notificationsEnabled", "soundEnabled", "soundChoice", "defaultReminderLead", "timeZone", "createdAt", "updatedAt"]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "Push notification registration token for a user device.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "token": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "token", "platform", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A personal task owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "time": { "type": "string", "maxLength": 5 },
+        "priority": { "type": "string", "enum": ["low", "normal", "high", "urgent"] },
+        "category": { "type": "string", "enum": ["personal", "work", "education", "health", "family", "other"] },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "notes", "date", "time", "priority", "category", "completed", "completedAt", "createdAt", "updatedAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Scheduled reminder with optional recurrence and notification preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "scheduledDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "scheduledTime": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$", "maxLength": 5 },
+        "scheduledIso": { "type": "string", "maxLength": 40 },
+        "timeZone": { "type": "string", "maxLength": 80 },
+        "repeat": { "type": "string", "enum": ["none", "daily", "weekly", "monthly", "yearly", "custom"] },
+        "customIntervalDays": { "type": "number" },
+        "category": { "type": "string", "enum": ["personal", "work", "education", "health", "family", "other"] },
+        "soundEnabled": { "type": "boolean" },
+        "soundChoice": { "type": "string", "enum": ["chime", "bell", "pulse", "soft", "none"] },
+        "status": { "type": "string", "enum": ["active", "paused", "completed"] },
+        "notified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "scheduledDate", "scheduledTime", "scheduledIso", "timeZone", "repeat", "customIntervalDays", "category", "soundEnabled", "soundChoice", "status", "notified", "createdAt", "updatedAt"]
+    },
+    "PlannerEntry": {
+      "title": "PlannerEntry",
+      "description": "Time-blocked daily planner activity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}$", "maxLength": 5 },
+        "endTime": { "type": "string", "maxLength": 5 },
+        "category": { "type": "string", "enum": ["personal", "work", "education", "health", "family", "other"] },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "date", "startTime", "endTime", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring habit with completion history.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "frequency": { "type": "string", "enum": ["daily", "weekly"] },
+        "goalPerPeriod": { "type": "number" },
+        "category": { "type": "string", "enum": ["personal", "work", "education", "health", "family", "other"] },
+        "completedDates": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "frequency", "goalPerPeriod", "category", "completedDates", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification entry for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "kind": { "type": "string", "enum": ["reminder", "task", "habit", "system"] },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "relatedRoute": { "type": "string", "enum": ["dashboard", "tasks", "reminders", "calendar", "planner", "habits", "statistics", "settings"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "kind", "relatedId", "relatedRoute", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and profile document; accessible only by the owner."
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/FcmToken" },
+      "description": "FCM device push tokens for scheduled notification delivery."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Private user tasks with priority, category, date, time, and completion state."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Private user reminders supporting future dates and recurrence."
+    },
+    "/planner/{entryId}": {
+      "schema": { "$ref": "#/entities/PlannerEntry" },
+      "description": "Private daily planner time-block activities."
+    },
+    "/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Private habit tracker records and bounded completion history."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Private in-app notification history."
+    }
+  }
+}
